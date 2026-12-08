@@ -1,4 +1,4 @@
--- Penta Minds Student Research Community — MySQL schema
+-- Ascend Nexus Circle (Penta Minds Research Council) — MySQL schema
 -- Run:  mysql -u root -p < database/schema.sql     (or: python init_db.py)
 -- No fake data is seeded: the website shows honest empty states until real,
 -- verified records are inserted (see README.md).
@@ -7,19 +7,6 @@ CREATE DATABASE IF NOT EXISTS pentaminds
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE pentaminds;
 
-
-CREATE DATABASE login_db;
-
-USE login_db;
-
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-select * from users;
 
 -- Verified headline numbers. A row is public only if is_verified = 1 AND stat_value IS NOT NULL.
 CREATE TABLE IF NOT EXISTS site_stats (
