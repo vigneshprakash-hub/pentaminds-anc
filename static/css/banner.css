@@ -1,0 +1,20 @@
+.anc-banner{position:relative;background:#062858;color:#fff;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.anc-banner .in{max-width:1100px;margin:0 auto;padding:18px 5vw 20px;display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap;position:relative;z-index:1}
+.anc-banner .txt{flex:1 1 340px;padding-right:36px}
+.anc-banner .ab-tag{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;background:rgba(255,255,255,.13);padding:4px 12px;border-radius:99px;color:#fff}
+.anc-banner .dot{width:9px;height:9px;border-radius:50%;background:#F56A01;box-shadow:0 0 0 0 rgba(245,106,1,.7);animation:ancpulse 1.8s infinite}
+.anc-banner strong{display:block;font:700 clamp(1.2rem,3.4vw,1.55rem)/1.2 Fraunces,Georgia,serif;margin:8px 0 4px}
+.anc-banner .sub{font-size:.95rem;color:#d6def0;max-width:60ch}
+.anc-banner .go{display:inline-flex;align-items:center;gap:10px;background:#F56A01;color:#062858;font-weight:600;text-decoration:none;padding:11px 20px;border-radius:10px;border:2px solid #F56A01}
+.anc-banner .go:hover{background:#fff;border-color:#fff}
+.anc-banner .go:focus-visible,.anc-banner .x:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.anc-banner .x{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:none;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.anc-banner .x:hover{background:rgba(255,255,255,.15)}
+.anc-banner .orb{position:absolute;right:-50px;top:-70px;width:280px;opacity:.4;pointer-events:none}
+.anc-banner .orb circle:not(.n){fill:none;stroke:#fff;stroke-opacity:.5}.anc-banner .orb .n{fill:#F56A01}
+.anc-banner .ab-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
+.anc-banner .ab-bar:after{content:"";position:absolute;top:0;bottom:0;width:28%;background:#F56A01;animation:ancslide 2.6s ease-in-out infinite}
+@keyframes ancslide{0%{left:-28%}100%{left:100%}}
+@keyframes ancpulse{70%{box-shadow:0 0 0 9px rgba(245,106,1,0)}100%{box-shadow:0 0 0 0 rgba(245,106,1,0)}}
+@media(max-width:560px){.anc-banner .go{width:100%;justify-content:center}.anc-banner .orb{width:200px;right:-60px}}
+@media(prefers-reduced-motion:reduce){.anc-banner .dot,.anc-banner .ab-bar:after{animation:none}.anc-banner .ab-bar:after{left:0;width:40%}}
