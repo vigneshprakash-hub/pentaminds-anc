@@ -5,14 +5,20 @@
   /* ---------- Content settings: edit links, emails and the hiring form here ---------- */
   const C = {
     logo: "https://ik.imagekit.io/pmrc/assets/anc/logo/anc-logo.png",
-    email: "community@pentaminds.in",
+    email: "writeus@anc.pentaminds.in",
+    support: "support@anc.pentaminds.in",
     legal: "legal@anc.pentaminds.in",
-    policy: "https://policy.pentaminds.in",
-    ig: "https://instagram.com/ascendnexuscircle",
+    privacy: "https://go.pentaminds.in/privacy",
+    coc: "https://go.pentaminds.in/coc",
+    terms: "https://go.pentaminds.in/terms",
+    ig: "https://anc.pentaminds.in/instagram",
+    igHandle: "@ascendnexucircle",
     li: "https://linkedin.com/company/pentaminds-research",
     cig: "https://instagram.com/pentaminds_in",
     web: "https://pentaminds.in",
-    hire: "", // paste the hiring form link here to switch the "Apply" button on
+    applicationsOpen: false,                          // set to true on launch day: Join page then links to the application form
+    applyUrl: "https://anc.pentaminds.in/join",       // member application form
+    hire: "https://anc.pentaminds.in/join-core",      // core team application form (Join the team)
   };
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -54,7 +60,7 @@
     const here = location.pathname.replace(/\/$/, "") || "/";
     nav.innerHTML = `
       <a class="brand" href="/" aria-label="Ascend Nexus Circle home">
-        <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><polygon points="20,3 34.7,11.5 34.7,28.5 20,37 5.3,28.5 5.3,11.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="3" r="3" fill="var(--amber)"/><circle cx="34.7" cy="11.5" r="3" fill="var(--teal)"/><circle cx="34.7" cy="28.5" r="3" fill="currentColor"/><circle cx="20" cy="37" r="3" fill="var(--amber)"/><circle cx="5.3" cy="28.5" r="3" fill="var(--teal)"/><circle cx="5.3" cy="11.5" r="3" fill="currentColor"/></svg>
+        <img class="brand-logo" src="${C.logo}" alt="" width="28" height="28">
         <span>Ascend Nexus Circle</span>
       </a>
       <nav aria-label="Primary" id="primaryNav">
@@ -67,16 +73,18 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span></button>`;
   }
 
+  const bl = $(".brand-logo"); if (bl) bl.addEventListener("error", () => bl.remove());
+
   /* ---------- footer ---------- */
   const ftr = $("#ftr");
   if (ftr) {
     ftr.innerHTML = `
       <div class="wrap">
         <div class="cols">
-          <div><h3>Ascend Nexus Circle</h3><p>Ascend. Connect. Discover.</p><p>An internal wing of <a href="${C.web}" rel="noopener">Penta Minds Research Council (PMRC)</a>.</p></div>
+          <div><h3>Ascend Nexus Circle</h3><p>Ascend. Connect. Discover.</p><p>An internal wing of <a href="${C.web}" rel="noopener">Penta Minds Research Council (PMRC)</a>, a council for research on technologies of all kinds. AI is its current focus only because it is the most prominent emerging technology right now.</p></div>
           <div><h3>Explore</h3><p><a href="/how-it-works.html">How it works</a></p><p><a href="/divisions.html">Divisions</a></p><p><a href="/research.html">Research initiative</a></p><p><a href="/join-team.html">Join the team</a></p></div>
-          <div><h3>Connect</h3><p><a href="mailto:${C.email}">${C.email}</a></p><p><a href="${C.ig}" rel="noopener">Instagram: @ascendnexuscircle</a></p><p><a href="${C.li}" rel="noopener">Council on LinkedIn</a></p><p><a href="${C.cig}" rel="noopener">Council on Instagram</a></p></div>
-          <div><h3>Policies</h3><p><a href="${C.policy}" rel="noopener">Privacy Policy</a></p><p><a href="${C.policy}" rel="noopener">Code of Conduct</a></p><p><a href="${C.policy}" rel="noopener">Terms</a></p></div>
+          <div><h3>Connect</h3><p><a href="mailto:${C.email}">${C.email}</a></p><p><a href="/contact.html">All contact addresses</a></p><p><a href="${C.ig}" rel="noopener">Instagram: ${C.igHandle}</a></p><p><a href="${C.li}" rel="noopener">Council on LinkedIn</a></p><p><a href="${C.cig}" rel="noopener">Council on Instagram</a></p></div>
+          <div><h3>Policies</h3><p><a href="${C.privacy}" rel="noopener">Privacy Policy</a></p><p><a href="${C.coc}" rel="noopener">Code of Conduct</a></p><p><a href="${C.terms}" rel="noopener">Terms</a></p></div>
         </div>
         <p class="small">&copy; ${new Date().getFullYear()} Ascend Nexus Circle, a community of Penta Minds Research Council (PMRC).</p>
       </div>`;
@@ -114,7 +122,12 @@
   onScroll();
 
   /* ---------- launch "notify me" form ---------- */
-  const nf = $("#notifyForm");
+  let nf = $("#notifyForm");
+  if (nf && C.applicationsOpen) {                       // launch switch: replace the notify form with the application link
+    const lede = $(".page-hero .lede"); if (lede) lede.textContent = "Applications are open. Apply to join Ascend Nexus Circle.";
+    const box = el("div", "form-card"); const a = el("a", "btn btn-teal", "Open the application form"); a.href = C.applyUrl;
+    box.append(a); nf.replaceWith(box); nf = null;
+  }
   if (nf) {
     const msg = $(".form-msg", nf);
     nf.addEventListener("submit", async (e) => {
@@ -130,7 +143,8 @@
       const res = await api("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       submit.disabled = false;
       if (res.ok) {
-        msg.textContent = res.data.message || "Thank you! We will let you know at launch."; msg.classList.add("ok");
+        msg.textContent = (res.data.message || "Thank you. You are on the list, and we will email you when applications open.") + " Follow ";
+        const ig = el("a", null, C.igHandle); ig.href = C.ig; ig.rel = "noopener"; msg.append(ig, " for updates."); msg.classList.add("ok");
         nf.reset();
       } else {
         msg.textContent = res.data.error || (res.status === 0 ? "Could not send. Please try again or write to " + C.email : "Something went wrong. Try again.");
@@ -146,7 +160,7 @@
     else {
       const p = el("p", "note");
       p.append("The application form for these roles opens soon. Follow ");
-      const a = el("a", null, "@ascendnexuscircle"); a.href = C.ig;
+      const a = el("a", null, C.igHandle); a.href = C.ig;
       p.append(a, " for the announcement.");
       hb.replaceWith(p);
     }
